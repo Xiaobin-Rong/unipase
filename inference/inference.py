@@ -64,7 +64,7 @@ def inference_file(input_file, output_file, model, **kwargs):
         input_file (str): Path to input audio file.
         output_file (str): Path to save enhanced audio.
         model: Initialized model for inference.
-        **kwargs: Additional keyword arguments for inference settings.
+        **kwargs: Additional keyword arguments.
     """
     audio, fs = sf.read(input_file, dtype='float32')
     input_tensor = torch.FloatTensor(audio).unsqueeze(
