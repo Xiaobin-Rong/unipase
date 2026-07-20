@@ -13,7 +13,7 @@ Five checkpoints are provided:
 - `Vocoder_WavLM-L24.pt`
 - `PosterNet.pt`
 
-Note that `Vocoder_WavLM_L24.pt` is not a part of UniPASE, but is only used to reconstruct waveforms from WavLM L24 representations, enabling evaluation of DeWavLM-Omni's performance.
+Note that `Vocoder_WavLM-L24.pt` is not a part of UniPASE, but is only used to reconstruct waveforms from WavLM L24 representations, enabling evaluation of DeWavLM-Omni's performance.
 
 ## Inference
 
@@ -45,6 +45,7 @@ Audio examples can be found in `./audio`.
     ```bash
     python -m inference.infer_dewavlm -C configs/cfg_infer.yaml -D 0
     ```
+**Note**: The training script uses `Vocoder_WavLM_L24.pt` to reconstruct waveforms for validation purposes. Users can directly use our provided checkpoint for validation without retraining.
 
 **Purpose**: Adapt WavLM as a USE expert for core enhancement.
 
