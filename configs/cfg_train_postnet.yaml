@@ -1,0 +1,99 @@
+encoder_config:
+  wavlm_ckpt_path: "/data/hdd0/xiaobin.rong/pretrained/UniPASE/DeWavLM-Omni.tar"
+  output_layer: [1, 24]
+
+adapter_config:
+  model_ckpt: "/data/hdd0/xiaobin.rong/pretrained/UniPASE/Adapter.tar"
+
+decoder_config:
+  model_ckpt: "/data/hdd0/xiaobin.rong/pretrained/UniPASE/Vocoder_DWO-L1.tar"
+
+postnet_config:
+  n_imics: 1
+  n_layers: 5
+  lstm_hidden_units: 100
+  attn_n_head: 4
+  attn_qk_output_channel: 2
+  emb_dim: 48
+
+
+discriminator_config:
+  mpd:
+    mpd_reshapes: [2, 3, 5, 7, 11]
+  mbd:
+    mbd_fft_sizes: [2048, 1024, 512]
+
+DDP:
+  world_size: 4
+
+optimizer:
+  lr: 1e-6
+
+scheduler:
+  warmup_steps: 5000
+  decay_until_step: 55000
+  max_lr: 2e-5
+  min_lr: 1e-6
+
+loss:
+  sampling_rate: 48000
+  n_mels: [5, 10, 20, 40, 80, 160, 320]
+  window_lengths: [32, 64, 128, 256, 512, 1024, 2048]
+  mag_weight: 0.0
+  log_weight: 1.0
+  pow: 1.0
+  weight: 1.0
+  window_type: "hann"
+
+coeff:
+  recons: 15
+  adv: 0.5
+  feat: 0.5
+
+samplerate: 
+  48000
+  
+train_dataset:
+  cfg_yaml: configs/simulation_train.yaml
+  wav_len: 2
+  num_per_epoch: 6000
+  random_start: True
+  snr_range: [-5, 15]
+  default_fs: 48000
+  selected_fs: [48000]
+  selected_set: all
+  mode: train
+
+train_dataloader:
+  batch_size: 3
+  num_workers: 8
+  drop_last: True
+  pin_memory: True
+  prefetch_factor: 8
+  persistent_workers: True
+
+validation_dataset:
+  cfg_yaml: configs/simulation_validation.yaml
+  wav_len: 4
+  num_per_epoch: 1000
+  random_start: False
+  snr_range: [-5, 15]
+  default_fs: 48000
+  selected_fs: [48000]
+  selected_set: all
+  mode: validation
+
+validation_dataloader:
+  batch_size: 1
+  num_workers: 4
+  drop_last: True
+  pin_memory: True
+
+trainer:
+  epochs: 200
+  save_checkpoint_interval: 10
+  clip_grad_norm_value: 3.0
+  exp_path: /data/hdd0/xiaobin.rong/experiments/study_lm/exp_UniPASE_test/exp_postnet
+  resume: False
+  resume_datetime: 2025-12-25-23h49m
+

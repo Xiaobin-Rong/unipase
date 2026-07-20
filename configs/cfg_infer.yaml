@@ -1,0 +1,43 @@
+test_dataset: 
+  ## URGENT2 non-blind test: mutliple sampling rates
+  # noisy_dir: /data/ssd0/URGENT2_DATA/leaderboard/nonblind_test/noisy
+  # clean_dir: /data/ssd0/URGENT2_DATA/leaderboard/nonblind_test/clean
+  # enh16k_dir: /data/hdd0/xiaobin.rong/experiments/study_lm/exp_UniPASE/exp_adapter_s2_msd_2025-12-18-18h13m/model_090/enhanced_urgent2_nonblind/
+  # meta_data: /data/ssd0/URGENT2_DATA/leaderboard/nonblind_test/metadata/
+  # extension: flac
+
+  ## DNS3 no-reverb test: 16 kHz
+  # noisy_dir: /data/ssd0/Benchmark/DNS1/synthetic/no_reverb/noisy/
+  # clean_dir: /data/ssd0/Benchmark/DNS1/synthetic/no_reverb/clean/
+  # extension: wav
+
+  ## DNS3 with-reverb test: 16 kHz
+  # noisy_dir: /data/ssd0/Benchmark/DNS1/synthetic/with_reverb/noisy/
+  # clean_dir: /data/ssd0/Benchmark/DNS1/synthetic/no_reverb/clean/
+  # extension: wav
+
+  ## PLC validation set: 48 kHz
+  # noisy_dir: /data/ssd0/Benchmark/plcchallenge24_val_v2/val_lossy/
+  # clean_dir: /data/ssd0/Benchmark/plcchallenge24_val_v2/val_clean/
+  # enh16k_dir: /data/hdd0/xiaobin.rong/experiments/study_lm/exp_UniPASE/exp_adapter_s2_msd_2025-12-18-18h13m/model_090/enhanced_plc/
+  # meta_data: /data/ssd0/Benchmark/plcchallenge24_val_v2/val_meta/
+  # extension: wav
+
+  ## Voicefixer GSR set: 44.1 kHz
+  noisy_dir: /data/ssd0/Benchmark/voicefixer_test/ALL_GSR/simulated/
+  clean_dir: /data/ssd0/Benchmark/voicefixer_test/ALL_GSR/target/
+  enh16k_dir: /data/hdd0/xiaobin.rong/experiments/study_lm/exp_UniPASE/exp_adapter_s2_msd_2025-12-18-18h13m/model_090/enhanced_gsr/
+  extension: flac
+
+network:
+  # exp_path: /data/hdd0/xiaobin.rong/experiments/study_lm/exp_UniPASE/exp_vocoder_DWO-L1_2025-12-16-01h15m/
+  # exp_path: /data/hdd0/xiaobin.rong/experiments/study_lm/exp_UniPASE/exp_vocoder_WavLM-L1_2026-01-14-16h04m
+  # exp_path: /data/hdd0/xiaobin.rong/experiments/study_lm/exp_UniPASE/exp_vocoder_WavLM-L24_2025-12-19-21h54m
+  # exp_path: /data/hdd0/xiaobin.rong/experiments/study_lm/exp_UniPASE/exp_dewavlm-omni_2025-11-17-21h51m/
+  # exp_path: /data/hdd0/xiaobin.rong/experiments/study_lm/exp_UniPASE/exp_adapter_2025-12-18-18h13m/
+  # exp_path: /data/hdd0/xiaobin.rong/experiments/study_lm/exp_UniPASE/exp_postnet_2025-12-25-23h49m
+  exp_path: /data/hdd0/xiaobin.rong/experiments/study_lm/exp_UniPASE/exp_postnet_res_2025-12-25-23h49m/
+  config: ${network.exp_path}/config.yaml
+  ckpt_name: model_190
+  checkpoint: ${network.exp_path}/checkpoints/${network.ckpt_name}.tar
+  enh_folder: ${network.exp_path}/${network.ckpt_name}/enhanced_gsr_test
