@@ -1,8 +1,7 @@
 # Copyright (c) 2024 NVIDIA CORPORATION.
-#   Licensed under the MIT license.
-
-# Adapted from https://github.com/jik876/hifi-gan under the MIT license.
-#   LICENSE is in incl_licenses directory.
+# Licensed under the MIT license.
+# Github Source: https://github.com/NVIDIA/BigVGAN/
+# License included under licenses/LICENSE_bigvgan.
 
 import warnings
 warnings.filterwarnings('ignore')

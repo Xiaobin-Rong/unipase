@@ -1,3 +1,10 @@
+# Copyright (c) NXAI GmbH and its affiliates 2024
+# Author: Maximilian Beck
+# Licensed under the Apache License, Version 2.0
+# Source: https://github.com/NX-AI/xlstm
+# Adapted from xlstm/experiments/lr_scheduler.py
+# License included under licenses/LICENSE_xlstm.
+
 import math
 from abc import abstractmethod
 from torch.optim import lr_scheduler

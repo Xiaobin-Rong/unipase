@@ -1,6 +1,7 @@
 # Copyright 2025 Cisco Systems, Inc. and its affiliates
 # Adapted under Apache-2.0
 # Source: https://github.com/cisco-open/pase/blob/main/inference/inference.py
+# License included under licenses/LICENSE_pase.
 
 import torch
 import os

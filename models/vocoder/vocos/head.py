@@ -1,6 +1,7 @@
-# Copyright (c) 2025 jishengpeng.
-# Adapted under the MIT license.
-# Source: https://github.com/jishengpeng/WavTokenizer
+# Copyright (c) 2024 jishengpeng.
+# MIT license.
+# Source: https://github.com/jishengpeng/WavTokenizer/blob/main/decoder/models.py
+# License included under licenses/LICENSE_wavtokenizer.
 
 import torch
 import torch.nn as nn

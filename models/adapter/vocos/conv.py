@@ -1,6 +1,7 @@
 # Copyright (c) 2024 jishengpeng.
-# LICENSE under the MIT license.
-# Source: https://github.com/jishengpeng/WavTokenizer
+# MIT license.
+# Source: https://github.com/jishengpeng/WavTokenizer/blob/main/decoder/models.py
+# License included under licenses/LICENSE_wavtokenizer.
 
 from typing import Optional
 

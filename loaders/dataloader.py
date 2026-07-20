@@ -1,5 +1,8 @@
+# Copyright 2025 Cisco Systems, Inc. and its affiliates
+# Apache-2.0
+# License included under licenses/LICENSE_pase.
 """
-Dataloder for the URGENT3 dataset, flexible to selecting specific datasets.
+Dataloder for the URGENT2 dataset, flexible to selecting specific datasets.
     Selected_set: [
         'dns5_fullband', 'vctk', 'libritts', 'commonvoice', 'mls_segments', 'ears', 
     ]

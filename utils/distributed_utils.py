@@ -1,3 +1,9 @@
+# Copyright (c) 2022 KKKSQJ
+# Licensed under the MIT License
+# Source: https://github.com/KKKSQJ/DeepLearning
+# Adapted from DeepLearning/others/train_with_DDP/utils/distributed_utils.py
+# License included under licenses/LICENSE_deeplearning.
+
 import os
 
 import torch

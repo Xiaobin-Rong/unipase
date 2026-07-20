@@ -1,6 +1,7 @@
 # Copyright espnet
 # Adapted under Apache-2.0
 # Source: https://github.com/espnet/espnet/blob/master/espnet2/enh/separator/tfgridnetv3_separator.py
+# License included under licenses/LICENSE_espnet.
 
 import math
 import torch

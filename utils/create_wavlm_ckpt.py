@@ -1,3 +1,8 @@
+# Copyright 2025 Cisco Systems, Inc. and its affiliates
+# Adapted under Apache-2.0
+# Source: https://github.com/cisco-open/pase/blob/main/pase/utils/create_ckpt_wavlm.py
+# License included under licenses/LICENSE_pase.
+
 import sys
 sys.path.append("..")
 import torch

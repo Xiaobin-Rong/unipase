@@ -6,6 +6,7 @@
 # Based on fairseq code bases
 # https://github.com/pytorch/fairseq
 # --------------------------------------------------------
+# License included under licenses/LICENSE_wavlm.
 
 import math
 import logging

@@ -1,3 +1,7 @@
+# Copyright 2025 Cisco Systems, Inc. and its affiliates
+# Apache-2.0
+# License included under licenses/LICENSE_pase.
+
 """
 WavLM feature extractor tailored for primary PLC.  
 The process involves:  
