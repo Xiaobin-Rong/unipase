@@ -47,7 +47,7 @@ Audio examples can be found in `./audio`.
     ```
 **Note**: The training script uses `Vocoder_WavLM_L24.pt` to reconstruct waveforms for validation purposes. Users can directly use our provided checkpoint for validation without retraining.
 
-**Purpose**: Adapt WavLM as a USE expert for core enhancement.
+**Purpose**: Adapt WavLM as an USE expert for core enhancement.
 
 ### Step 2: Train a Vocoder
 - training script: `train/train_vocoder.py`

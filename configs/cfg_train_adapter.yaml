@@ -1,12 +1,12 @@
 encoder_config:
-  wavlm_ckpt_path: "/data/hdd0/xiaobin.rong/pretrained/UniPASE/DeWavLM-Omni.tar"
+  wavlm_ckpt_path: "/data/hdd0/xiaobin.rong/pretrained/UniPASE/DeWavLM-Omni.pt"
   output_layer: [1, 24]
 
 decoder_config:
-  model_ckpt: "/data/hdd0/xiaobin.rong/pretrained/UniPASE/Vocoder_DWO-L1.tar"
+  model_ckpt: "/data/hdd0/xiaobin.rong/pretrained/UniPASE/Vocoder_DWO-L1.pt"
 
 wavlmdecoder_config:
-  model_ckpt: "/data/hdd0/xiaobin.rong/pretrained/UniPASE/Vocoder_WavLM-L24.tar"
+  model_ckpt: "/data/hdd0/xiaobin.rong/pretrained/UniPASE/Vocoder_WavLM-L24.pt"
 
 adapter_config:
   input_channels: 1024

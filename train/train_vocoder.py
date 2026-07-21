@@ -175,11 +175,11 @@ class Trainer:
             shutil.copy2(__file__, self.exp_path)
             shutil.copy2(args.config, Path(self.exp_path) / 'config.yaml')
             
-            for file in Path(__file__).parent.iterdir():
+            for file in Path(__file__).parent.parent.iterdir():
                 if file.is_file():
                     shutil.copy2(file, self.code_path)
             for d in ['configs', 'loaders', 'models', 'utils']:
-                shutil.copytree(Path(__file__).parent / d, Path(self.code_path) / d, dirs_exist_ok=True)
+                shutil.copytree(Path(__file__).parent.parent / d, Path(self.code_path) / d, dirs_exist_ok=True)
             self.writer = SummaryWriter(self.log_path)
 
         self.start_epoch = 1

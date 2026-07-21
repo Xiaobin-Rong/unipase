@@ -20,7 +20,7 @@ from pathlib import Path
 from torch.utils.tensorboard import SummaryWriter
 from utils.distributed_utils import reduce_value
 
-from loaders.dataloader import URGENT2Dataset as WavLMDataset
+from loaders.dataloader import URGENT2Dataset as Dataset
 from models.wavlm.feature_extractor_plc import WavLM_feat
 from models.vocoder.vocos.vocoder import VocosVocoder as WavLMDec
 from utils.scheduler import LinearWarmupCosineAnnealingLR as WarmupLR
@@ -47,10 +47,10 @@ def run(rank, config, args):
     args.rank = rank
     args.device = torch.device(f"cuda:{rank}")
     
-    collate_fn = WavLMDataset.collate_fn if hasattr(WavLMDataset, "collate_fn") else None
+    collate_fn = Dataset.collate_fn if hasattr(Dataset, "collate_fn") else None
     shuffle = False if args.world_size > 1 else True
 
-    train_dataset = WavLMDataset(**config['train_dataset'])
+    train_dataset = Dataset(**config['train_dataset'])
     train_sampler = torch.utils.data.distributed.DistributedSampler(train_dataset) if args.world_size > 1 else None
     train_dataloader = torch.utils.data.DataLoader(dataset=train_dataset,
                                                     sampler=train_sampler,
@@ -58,7 +58,7 @@ def run(rank, config, args):
                                                     shuffle=shuffle,
                                                     collate_fn=collate_fn)
     
-    validation_dataset = WavLMDataset(**config['validation_dataset'])
+    validation_dataset = Dataset(**config['validation_dataset'])
     validation_sampler = torch.utils.data.distributed.DistributedSampler(validation_dataset) if args.world_size > 1 else None
     validation_dataloader = torch.utils.data.DataLoader(dataset=validation_dataset,
                                                         sampler=validation_sampler,
@@ -140,11 +140,11 @@ class Trainer:
             shutil.copy2(__file__, self.exp_path)
             shutil.copy2(args.config, Path(self.exp_path) / 'config.yaml')
             
-            for file in Path(__file__).parent.iterdir():
+            for file in Path(__file__).parent.parent.iterdir():
                 if file.is_file():
                     shutil.copy2(file, self.code_path)
             for d in ['configs', 'loaders', 'models', 'utils']:
-                shutil.copytree(Path(__file__).parent / d, Path(self.code_path) / d, dirs_exist_ok=True)
+                shutil.copytree(Path(__file__).parent.parent / d, Path(self.code_path) / d, dirs_exist_ok=True)
             self.writer = SummaryWriter(self.log_path)
 
         self.start_epoch = 1
@@ -335,7 +335,7 @@ if __name__ == '__main__':
     from omegaconf import OmegaConf
     
     parser = argparse.ArgumentParser()
-    parser.add_argument('-C', '--config', default='configs/cfg_train_wavlm.yaml')
+    parser.add_argument('-C', '--config', default='configs/cfg_train_dewavlm.yaml')
     parser.add_argument('-D', '--device', default='0', help='The index of the available devices, e.g. 0,1,2,3')
 
     args = parser.parse_args()
