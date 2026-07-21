@@ -20,9 +20,13 @@ Five checkpoints are provided:
 ## Inference
 
 To run inference on audio files, use:
-
 ```bash
 python -m inference.inference -I <input_dir> -O <output_dir> [options]
+```
+
+For long-form audio inputs (e.g., > 20s), use:
+```bash
+python -m inference.inference_long -I <input_dir> -O <output_dir> [options]
 ```
 
 | Argument       | Requirement / Default | Description                                                                 |
