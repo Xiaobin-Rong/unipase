@@ -5,6 +5,8 @@
 
 🎉 This is the official implementation of UniPASE, which has been accepted by *IEEE TASLP*. 
 
+![UniPASE framework](figs/model_framework.png)
+
 ## Pretrained Checkpoints 
 Five checkpoints are provided:
 - `DeWavLM-Omni.pt`
@@ -13,7 +15,7 @@ Five checkpoints are provided:
 - `Vocoder_WavLM-L24.pt`
 - `PosterNet.pt`
 
-Note that `Vocoder_WavLM-L24.pt` is not a part of UniPASE, but is only used to reconstruct waveforms from WavLM L24 representations, enabling evaluation of DeWavLM-Omni's performance.
+**Note**: `Vocoder_WavLM-L24.pt` is not a part of UniPASE, but is only used to reconstruct waveforms from WavLM L24 representations, enabling evaluation of DeWavLM-Omni's performance.
 
 ## Inference
 
