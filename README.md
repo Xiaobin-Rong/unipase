@@ -18,7 +18,7 @@ Five checkpoints are provided:
 - `Adapter.pt`
 - `Vocoder_DWO-L1.pt`
 - `Vocoder_WavLM-L24.pt`
-- `PosterNet.pt`
+- `PostNet.pt`
 
 **Note**: `Vocoder_WavLM-L24.pt` is not a part of UniPASE, but is only used to reconstruct waveforms from WavLM L24 representations, enabling evaluation of DeWavLM-Omni's performance.
 
