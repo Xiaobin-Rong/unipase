@@ -1,11 +1,16 @@
 # UniPASE: A Generative Model for Universal Speech Enhancement with High Fidelity and Low Hallucinations
+[![IEEE](https://img.shields.io/badge/IEEE-Access-blue.svg)](https://ieeexplore.ieee.org/abstract/document/11623466)
 [![arxiv](https://img.shields.io/badge/arXiv-b31b1b.svg?logo=arXiv)](https://arxiv.org/abs/2604.14606)
 [![demo](https://img.shields.io/badge/Demo-orange?logo=audacity&logoColor=white)](https://xiaobin-rong.github.io/unipase_demo/)
 [![models](https://img.shields.io/badge/🤗-Models-yellow)](https://huggingface.co/Xiaobin-Rong/unipase)
 
-🎉 This is the official implementation of UniPASE, which has been accepted by *IEEE TASLP*. 
+🎉 This is the official implementation of **UniPASE**, which has been accepted by *IEEE TASLP*. 
 
 ![UniPASE framework](figs/model_framework.png)
+
+**Related Work:**
+- [PASE & StuPASE](https://github.com/cisco-open/pase)
+- [GAP-URGENet](https://github.com/Xiaobin-Rong/gap-urgenet)
 
 ## Pretrained Checkpoints 
 Five checkpoints are provided:
@@ -84,15 +89,17 @@ Once all training steps are completed, the corresponding checkpoints can be prep
 ## Citation
 If you find this work useful, please cite our paper:
 ```bibtex
-@misc{UniPASE,
-      title={UniPASE: A Generative Model for Universal Speech Enhancement with High Fidelity and Low Hallucinations}, 
-      author={Xiaobin Rong and Zheng Wang and Yushi Wang and Jun Gao and Jing Lu},
-      year={2026},
-      eprint={2604.14606},
-      archivePrefix={arXiv},
-      primaryClass={eess.AS},
-      url={https://arxiv.org/abs/2604.14606}, 
-}
+@ARTICLE{UniPASE,
+  author={Rong, Xiaobin and Wang, Zheng and Wang, Yushi and Gao, Jun and Lu, Jing},
+  journal={IEEE Transactions on Audio, Speech and Language Processing}, 
+  title={{UniPASE: A Generative Model for Universal Speech Enhancement With High Fidelity and Low Hallucinations}}, 
+  year={2026},
+  volume={34},
+  number={},
+  pages={3901-3915},
+  keywords={Modeling;Speech;Training;Speech enhancement;Vocoders;Cleaning;Conferences;Noise reduction;Distortion;Measurement;Universal speech enhancement;generative model;high fidelity;low hallucinations},
+  doi={10.1109/TASLPRO.2026.3717231}}
+
 ```
 
 ## Contact
