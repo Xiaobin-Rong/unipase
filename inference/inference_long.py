@@ -44,22 +44,24 @@ def get_checkpoint_path(ckpt_arg, filename, download_dir=None):
         print(f"[*] Using user-specified local checkpoint: {full_path}")
         return full_path
     
-    print(f"[*] Downloading {filename} from Hugging Face ({REPO_ID})...")
-    
-    if not os.path.exists(f"{download_dir}/config.json"):
-        hf_hub_download(
-            repo_id=REPO_ID,
-            filename="config.json",
-            local_dir=download_dir,
-            local_dir_use_symlinks=False,
-        )
+    if os.path.exists(download_dir):
+        path = f"{download_dir}/{filename}"
+    else:
+        print(f"[*] Downloading {filename} from Hugging Face ({REPO_ID})...")
         
-    path = hf_hub_download(
-        repo_id=REPO_ID, 
-        filename=filename, 
-        local_dir=download_dir,
-        local_dir_use_symlinks=False
-    )
+        if not os.path.exists(f"{download_dir}/config.json"):
+            hf_hub_download(
+                repo_id=REPO_ID,
+                filename="config.json",
+                local_dir=download_dir,
+                local_dir_use_symlinks=False,
+            )
+        path = hf_hub_download(
+            repo_id=REPO_ID, 
+            filename=filename, 
+            local_dir=download_dir,
+            local_dir_use_symlinks=False
+        )
 
     absolute_path = os.path.abspath(path)
     print(f"[*] Checkpoint is stored at: {absolute_path}")
@@ -78,7 +80,8 @@ def inference_file(input_file, output_file, model, **kwargs):
         **kwargs: Additional keyword arguments.
     """
 
-    audio, fs = sf.read(input_file, dtype='float32')
+    audio, fs = sf.read(input_file, dtype='float32', always_2d=True)
+    audio = audio[:, 0]
     scale = np.max(np.abs(audio))
     audio = torch.from_numpy(audio)[None].to(next(model.parameters()).device)
     
